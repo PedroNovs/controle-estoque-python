@@ -12,7 +12,7 @@ def consultar_item(estoque,nomepecas):
 def retirar_pecas(estoque,nomepecas, qntpecas):
     estoque[(nomepecas)] -= qntpecas
 
-def repor_pecas(estoque,nomepecas, qntpecas):
+def repor_pecas(estoque,nomepecas,qntpecas):
     estoque[(nomepecas)] += qntpecas
 
 def relatorio(estoque):
@@ -22,6 +22,12 @@ def relatorio(estoque):
         if estoque[nome] < 10:
             print(f'ATENÇÃO: Pouco {nome} no estoque')
 
+def verificar_disponibilidade(estoque,nomepecas,qntpecas):
+    if qntpecas > estoque[nomepecas]:
+        return False
+    else:
+        return True
+    
 while True:
     nomepecas = str(input('Nome da peça:')).lower().strip()
     if nomepecas == 'stop':
@@ -42,18 +48,18 @@ while True:
         if qntpecas <= 0:
             print('Quantidade inválida')
         elif operacao == 'retirar':
-            if qntpecas > estoque[nomepecas]:
-                print('Estoque insulficiente')
+            if verificar_disponibilidade(estoque,nomepecas,qntpecas):
+                    retirar_pecas(estoque,nomepecas,qntpecas)
+                    print('Peças retirada do estoque')
+                    historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
             else:
-                retirar_pecas(estoque,nomepecas,qntpecas)
-                print('Peças retirada do estoque')
+                print('Estoque Insulficiente')
         elif operacao == 'repor':
             repor_pecas(estoque, nomepecas, qntpecas)
             print('Peças adicionas ao estoque')
+            historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
         else:
             print('Operação inválida')
-
-    historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
 
 print('----------------------------PROGRAMA ENCERRADO----------------------------')
 consultar_estoque(estoque)
