@@ -81,7 +81,7 @@ while True:
         print('Operação inválida')
 
 print('----------------------------PROGRAMA ENCERRADO----------------------------')
-consultar_estoque(estoque)
+relatorio(estoque)
 estoque_baixo(estoque)
 print('--------------------------HISTÓRICO DE MOVIMENTAÇÃO-----------------------------')
 for registros in historico:
