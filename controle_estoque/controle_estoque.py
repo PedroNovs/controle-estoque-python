@@ -27,7 +27,14 @@ def verificar_disponibilidade(estoque,nomepecas,qntpecas):
         return False
     else:
         return True
-    
+
+def estoque_baixo(estoque):
+    lista_baixo = [nomepecas for nomepecas,qntpecas in estoque.items() if qntpecas < 50]
+    if lista_baixo == []:
+        print('Nenhuma peça com estoque baixo')
+    else:
+        print(f'Pecas com estoque baixo : {lista_baixo}')
+
 while True:
     nomepecas = str(input('Nome da peça:')).lower().strip()
     if nomepecas == 'stop':
@@ -63,6 +70,7 @@ while True:
 
 print('----------------------------PROGRAMA ENCERRADO----------------------------')
 consultar_estoque(estoque)
+estoque_baixo(estoque)
 print('--------------------------HISTÓRICO DE MOVIMENTAÇÃO-----------------------------')
 for registros in historico:
     print(registros)
