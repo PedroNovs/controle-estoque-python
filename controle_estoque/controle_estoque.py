@@ -38,41 +38,51 @@ def estoque_baixo(estoque):
 def peca_nova(estoque,nomepecas):
     if nomepecas not in estoque:
         print('Não temos esse item em estoque')
-        adicionar_peca = input(str('Deseja adicionar essa peça ao estoque? [ sim / não ]')).lower().strip()
-        if adicionar_peca == 'sim':
-            estoque[nomepecas] = 0
-            print('Peça adicionada')
-            return False
-        else:
-            return True
+        while True:   
+            adicionar_peca = input(str('Deseja adicionar essa peça ao estoque? [ sim / não ]')).lower().strip()
+            if adicionar_peca == 'sim':
+                    estoque[nomepecas] = 0
+                    print('Peça adicionada ao estoque')
+                    break
+            elif adicionar_peca in ['nao', 'não']:
+                return True
+            else:
+                print('Digite apenas sim ou não')
+                continue
     else:
         consultar_item(estoque,nomepecas)
         return False
-            
+        
 while True:
     nomepecas = str(input('Nome da peça:')).lower().strip()
     if nomepecas == 'stop':
         break
+    if nomepecas == '':
+        print('Digite o nome de uma peça')
+        continue
     if peca_nova(estoque,nomepecas):
         continue
-    operacao = str(input('Deseja retirar ou repor peças?')).lower().strip()
-    if operacao not in ['retirar','repor']:
-        print('Digite apenas: (retirar / repor)')
-        continue
-    try:
-        qntpecas = int(input('Quantidade de peças:'))
-    except ValueError:
-        print ('Digite apenas números!')
-        continue
-    if qntpecas <= 0:
-        print('Quantidade inválida')
-    elif operacao == 'retirar':
+    while True: 
+        operacao = str(input('Deseja retirar ou repor peças?')).lower().strip()
+        if operacao in ['retirar','repor']:
+            break
+        else:
+            print('Digite apenas: (retirar / repor)')
+    while True:
+        try:
+            qntpecas = int(input('Quantidade de peças:'))
+            if qntpecas > 0:
+                break
+            print('Quantidade inválida! Digite um número maior que zero.')
+        except ValueError:
+            print('Digite apenas números!')
+    if operacao == 'retirar':
         if verificar_disponibilidade(estoque,nomepecas,qntpecas):
                 retirar_pecas(estoque,nomepecas,qntpecas)
-                print('Peças retirada do estoque')
+                print('Peças retiradas do estoque')
                 historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
         else:
-            print('Estoque Insulficiente')
+            print('Estoque insulficiente')
     elif operacao == 'repor':
         repor_pecas(estoque, nomepecas, qntpecas)
         print('Peças adicionas ao estoque')
