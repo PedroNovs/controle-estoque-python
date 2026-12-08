@@ -1,0 +1,13 @@
+{
+    "estoque": {
+        "parafuso": 70,
+        "manta": 160,
+        "pneu": 80,
+        "forro": 101,
+        "teto": 150
+    },
+    "historico": [
+        "forro - retirar - 5 unidades",
+        "forro - repor - 11 unidades"
+    ]
+}
