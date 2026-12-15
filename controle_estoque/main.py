@@ -46,7 +46,11 @@ salvar_dados(estoque, historico)
 
 print('----------------------------PROGRAMA ENCERRADO----------------------------')
 relatorio(estoque)
-estoque_baixo(estoque)
+resultado = estoque_baixo(estoque)
+if resultado == False:
+    print('Nenhuma peça com estoque baixo')
+else:
+    print(f'Pecas com estoque baixo : {resultado}')
 print('--------------------------HISTÓRICO DE MOVIMENTAÇÃO-----------------------------')
 for registros in historico:
     print(registros)

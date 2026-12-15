@@ -1,35 +1,27 @@
 def consultar_estoque(estoque):
-    print(f'Consultando estoque ...\n{estoque}')
+    return estoque
 
 def consultar_item(estoque,nomepecas):
-    print(f'Tem:{estoque[(nomepecas)]} unidades')
+    return estoque[nomepecas]
 
 def retirar_pecas(estoque,nomepecas, qntpecas):
-    estoque[(nomepecas)] -= qntpecas
+    estoque[nomepecas] -= qntpecas
 
 def repor_pecas(estoque,nomepecas,qntpecas):
-    estoque[(nomepecas)] += qntpecas
+    estoque[nomepecas] += qntpecas
 
 def relatorio(estoque):
     print(f'-------------------RELATORIO FINAL-------------------\n')
     for nome, quantidade in estoque.items():
         print(f'{nome}: {quantidade} unidades')
-        if estoque[nome] < 10:
-            print(f'ATENÇÃO: Pouco {nome} no estoque')
+
 
 def verificar_disponibilidade(estoque,nomepecas,qntpecas):
-    if qntpecas > estoque[nomepecas]:
-        return False
-    else:
-        return True
+    return qntpecas <= estoque[nomepecas]
 
 def estoque_baixo(estoque):
-    lista_baixo = [nomepecas for nomepecas,qntpecas in estoque.items() if qntpecas <= 50]
-    if lista_baixo == []:
-        print('Nenhuma peça com estoque baixo')
-    else:
-        print(f'Pecas com estoque baixo : {lista_baixo}')
-
+    return [nomepecas for nomepecas,qntpecas in estoque.items() if qntpecas <= 50]
+    
 def peca_nova(estoque,nomepecas):
     if nomepecas not in estoque:
         print('Não temos esse item em estoque')
@@ -38,12 +30,12 @@ def peca_nova(estoque,nomepecas):
             if adicionar_peca == 'sim':
                     estoque[nomepecas] = 0
                     print('Peça adicionada ao estoque')
-                    break
+                    return False
             elif adicionar_peca in ['nao', 'não']:
                 return True
             else:
                 print('Digite apenas sim ou não')
-                continue
     else:
-        consultar_item(estoque,nomepecas)
+        quantidade = consultar_item(estoque,nomepecas)
+        print(f'Tem: {quantidade} unidades')
         return False
