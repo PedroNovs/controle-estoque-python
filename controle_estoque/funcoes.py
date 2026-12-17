@@ -1,7 +1,4 @@
-def consultar_estoque(estoque):
-    return estoque
-
-def consultar_item(estoque,nomepecas):
+def consultar_item(estoque, nomepecas):
     return estoque[nomepecas]
 
 def retirar_pecas(estoque,nomepecas, qntpecas):

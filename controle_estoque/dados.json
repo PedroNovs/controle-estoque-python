@@ -1,21 +1,17 @@
 {
     "estoque": {
-        "parafuso": 70,
+        "parafuso": 49,
         "manta": 150,
-        "pneu": 80,
+        "pneu": 130,
         "forro": 101,
         "teto": 70,
         "estepe": 70
     },
     "historico": [
-        "forro - retirar - 5 unidades",
-        "forro - repor - 11 unidades",
-        "teto - retirar - 100 unidades",
-        "teto - retirar - 10 unidades",
-        "manta - retirar - 110 unidades",
-        "manta - repor - 100 unidades",
-        "teto - repor - 50 unidades",
-        "teto - retirar - 20 unidades",
-        "estepe - repor - 70 unidades"
+        {
+            "Peça": "parafuso",
+            "Quantidade": 21,
+            "Operação": "retirar"
+        }
     ]
 }

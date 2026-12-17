@@ -1,11 +1,12 @@
 from dados import estoque, historico
-from funcoes import *
+from funcoes import retirar_pecas, repor_pecas, relatorio, verificar_disponibilidade,  estoque_baixo, peca_nova
 from persistencia import salvar_dados, carregar_dados
 
 estoque, historico = carregar_dados(estoque, historico)
 
 while True:
-    nomepecas = str(input('Nome da peça:')).lower().strip()
+    print(estoque)
+    nomepecas = (input('Nome da peça:')).lower().strip()
     if nomepecas == 'stop':
         break
     if nomepecas == '':
@@ -14,7 +15,7 @@ while True:
     if peca_nova(estoque,nomepecas):
         continue
     while True: 
-        operacao = str(input('Deseja retirar ou repor peças?')).lower().strip()
+        operacao = (input('Deseja retirar ou repor peças?')).lower().strip()
         if operacao in ['retirar','repor']:
             break
         else:
@@ -31,14 +32,22 @@ while True:
         if verificar_disponibilidade(estoque,nomepecas,qntpecas):
                 retirar_pecas(estoque,nomepecas,qntpecas)
                 print('Peças retiradas do estoque')
-                historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
+                historico.append({
+                    'Peça': nomepecas,
+                    'Quantidade': qntpecas,
+                    'Operação': operacao
+                })
                 salvar_dados(estoque, historico)
         else:
             print('Estoque insulficiente')
     elif operacao == 'repor':
         repor_pecas(estoque, nomepecas, qntpecas)
         print('Peças adicionas ao estoque')
-        historico.append(f'{nomepecas} - {operacao} - {qntpecas} unidades')
+        historico.append({
+                            'Peça': nomepecas,
+                            'Quantidade': qntpecas,
+                            'Operação': operacao
+                        })
         salvar_dados(estoque, historico)
     else:
         print('Operação inválida')
@@ -47,7 +56,7 @@ salvar_dados(estoque, historico)
 print('----------------------------PROGRAMA ENCERRADO----------------------------')
 relatorio(estoque)
 resultado = estoque_baixo(estoque)
-if resultado == False:
+if not resultado:
     print('Nenhuma peça com estoque baixo')
 else:
     print(f'Pecas com estoque baixo : {resultado}')
