@@ -34,8 +34,8 @@ while True:
                 print('Peças retiradas do estoque')
                 historico.append({
                     'Peça': nomepecas,
-                    'Quantidade': qntpecas,
-                    'Operação': operacao
+                    'Operação': operacao,
+                    'Quantidade': qntpecas
                 })
                 salvar_dados(estoque, historico)
         else:
@@ -44,9 +44,9 @@ while True:
         repor_pecas(estoque, nomepecas, qntpecas)
         print('Peças adicionas ao estoque')
         historico.append({
-                            'Peça': nomepecas,
-                            'Quantidade': qntpecas,
-                            'Operação': operacao
+            'Peça': nomepecas,
+            'Operação': operacao,
+            'Quantidade': qntpecas
                         })
         salvar_dados(estoque, historico)
     else:

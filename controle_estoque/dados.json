@@ -1,17 +1,22 @@
 {
     "estoque": {
-        "parafuso": 49,
-        "manta": 150,
-        "pneu": 130,
+        "parafuso": 90,
+        "manta": 170,
+        "pneu": 80,
         "forro": 101,
         "teto": 70,
         "estepe": 70
     },
     "historico": [
         {
+            "Peça": "manta",
+            "Operação": "repor",
+            "Quantidade": 20
+        },
+        {
             "Peça": "parafuso",
-            "Quantidade": 21,
-            "Operação": "retirar"
+            "Operação": "repor",
+            "Quantidade": 41
         }
     ]
 }
